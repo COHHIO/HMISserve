@@ -30,6 +30,16 @@ jobs:
           r-version: release
           use-public-rspm: true
 
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgit2-1.9
+
+      - name: Verify libgit2
+        run: |
+          dpkg -l libgit2-1.9
+          ldconfig -p | grep libgit2
+
       - uses: r-lib/actions/setup-renv@v2
 
       - name: Install rcmdcheck
