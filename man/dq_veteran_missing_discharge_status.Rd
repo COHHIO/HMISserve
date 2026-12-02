@@ -8,6 +8,13 @@ dq_veteran_missing_discharge_status(ssvf_served_in_date_range, vars, guidance)
 }
 \arguments{
 \item{ssvf_served_in_date_range}{See \code{ssvf_served_in_date_range}}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Check for missing Discharge Status on clients who are Veterans

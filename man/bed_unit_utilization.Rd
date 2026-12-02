@@ -14,6 +14,14 @@ bed_unit_utilization(
 }
 \arguments{
 \item{Project}{Project data frame from export}
+
+\item{Inventory}{HMIS Inventory table.}
+
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+
+\item{rm_dates}{Report date range.}
+
+\item{data_types}{Expected column types.}
 }
 \description{
 Bed Utilizations

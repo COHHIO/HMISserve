@@ -6,6 +6,16 @@
 \usage{
 dq_name(served_in_date_range, guidance = NULL, vars = NULL)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{guidance}{Guidance text for each issue type.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Data Quality report on Missing First Names
 }

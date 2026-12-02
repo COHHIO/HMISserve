@@ -6,6 +6,13 @@
 \usage{
 projects_current_hmis(Project, Inventory, rm_dates)
 }
+\arguments{
+\item{Project}{HMIS Project table.}
+
+\item{Inventory}{HMIS Inventory table.}
+
+\item{rm_dates}{Report date range.}
+}
 \value{
 \code{(data.frame)}
 }

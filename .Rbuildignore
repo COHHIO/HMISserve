@@ -7,3 +7,6 @@
 ^\.claude$
 ^renv\.lock$
 ^CONTRIBUTING\.md$
+^\.github$
+^\.dockerignore$
+^aws$

@@ -6,6 +6,9 @@
 \usage{
 data_quality(.deps)
 }
+\arguments{
+\item{.deps}{Optional pre-computed dependency list.}
+}
 \description{
 Title
 }

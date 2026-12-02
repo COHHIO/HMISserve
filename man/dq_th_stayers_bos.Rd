@@ -11,6 +11,18 @@ dq_th_stayers_bos(
   guidance = NULL
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{mahoning_projects}{Project IDs in the Mahoning region.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Clients with Extremely Long Stays
 }

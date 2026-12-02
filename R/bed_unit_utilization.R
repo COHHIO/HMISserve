@@ -1,6 +1,6 @@
 #' @title Bed Utilizations
 #'
-#' @inheritParams load_export
+#' @inheritParams data_quality_tables
 #' @param Project Project data frame from export
 #' @export
 #'

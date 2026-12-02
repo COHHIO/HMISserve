@@ -6,6 +6,16 @@
 \usage{
 dq_missing_destination(served_in_date_range, mahoning_projects, vars)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{mahoning_projects}{Project IDs in the Mahoning region.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 It is widely understood that not every client will complete an exit interview, especially for high-volume emergency shelters. A few warnings for Missing Destination is no cause for concern, but if there is a large number this will surface these errors.
 }

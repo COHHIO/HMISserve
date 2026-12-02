@@ -1,4 +1,3 @@
-#' @export
 project_evaluation_mahoning <- function(
     Project,
     Funder,

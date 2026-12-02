@@ -14,9 +14,20 @@ dq_without_spdats(
 )
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{Funder}{Funder identifier.}
+
 \item{Scores}{HUD Export data frame}
 
+\item{rm_dates}{Report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
 \item{unsh}{Flag for counting unsheltered clients without SPDATs}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 This checks for three warning types:

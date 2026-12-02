@@ -12,6 +12,17 @@ vet_active(
   Enrollment_extra_Client_Exit_HH_CL_AaE
 )
 }
+\arguments{
+\item{co_clients_served}{Clients served by co-enrolled projects.}
+
+\item{Project}{HMIS Project table.}
+
+\item{VeteranCE}{Veteran coordinated entry records.}
+
+\item{Contacts}{Contact records (e.g., PATH contacts).}
+
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+}
 \description{
 Title
 }

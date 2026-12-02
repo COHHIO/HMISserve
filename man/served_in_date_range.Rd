@@ -31,8 +31,6 @@ served_in_date_range(
 \item{vars}{\code{(list)} A list of variables to include.}
 
 \item{rm_dates}{\code{(list)} A list containing date ranges with elements \code{calc$data_goes_back_to} and \code{meta_HUDCSV$Export_End}.}
-
-\item{app_env}{\code{(environment)} Instead of providing all arguments with NULL defaults, \code{app_env} with all arguments saved internally can be provided.}
 }
 \value{
 \code{(data.frame)} A data frame of clients served in the specified date range.

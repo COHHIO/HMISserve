@@ -6,6 +6,18 @@
 \usage{
 dq_missing_income(served_in_date_range, IncomeBenefits, vars, guidance)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Please enter the data for this item by clicking into the Entry or Exit pencil on the given Client ID on the appropriate program stay.
 }

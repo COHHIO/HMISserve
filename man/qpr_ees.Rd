@@ -13,6 +13,19 @@ qpr_ees(
   rm_dates
 )
 }
+\arguments{
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+
+\item{Project}{HMIS Project table.}
+
+\item{Services_enroll_extras}{Services table joined with enrollment details.}
+
+\item{destinations}{Lookup of exit destination codes and groups.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{rm_dates}{Report date range.}
+}
 \description{
 Title
 }

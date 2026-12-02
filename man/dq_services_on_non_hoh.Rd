@@ -13,7 +13,18 @@ dq_services_on_non_hoh(
 )
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
 \item{Services_enroll_extras}{Custom Services and Enrollment data frame}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{rm_dates}{Report date range.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Users should not checkbox all the Household members when creating a Service Transaction. Only the Head of Household needs a Service Transaction. Delete any extraneous Service Transactions related to this project stay.

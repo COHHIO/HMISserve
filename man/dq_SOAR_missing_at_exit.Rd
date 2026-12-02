@@ -6,6 +6,18 @@
 \usage{
 dq_SOAR_missing_at_exit(served_in_date_range, IncomeBenefits, vars, guidance)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 PATH: Missing Connection with SOAR at Exit
 }

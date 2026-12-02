@@ -6,6 +6,18 @@
 \usage{
 dq_overlaps(served_in_date_range, vars, guidance, data_types)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+
+\item{data_types}{Expected column types.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 This function returns a data frame of clients that have overlapping project stays
 }

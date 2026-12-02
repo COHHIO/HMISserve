@@ -7,13 +7,11 @@
 data_quality_summary(co_clients_served, rm_dates, .deps)
 }
 \arguments{
-\item{dq_past_year}{\code{(data.frame)} See \code{data_quality}}
+\item{co_clients_served}{Clients served by co-enrolled projects.}
 
-\item{dq_eligibility_detail}{\code{(data.frame)} See \code{data_quality}}
+\item{rm_dates}{Report date range.}
 
-\item{dq_overlaps}{\code{(data.frame)} See \code{data_quality}}
-
-\item{data_APs}{\code{(data.frame)} See \code{data_APs}}
+\item{.deps}{Optional pre-computed dependency list.}
 }
 \value{
 A data frame of data quality summary.

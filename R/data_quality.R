@@ -23,12 +23,9 @@ dependencies$DataQuality <-
 
 #' Title
 #'
-#' @param check_fns
+#' @inheritParams data_quality_tables
 #'
-#' @return
 #' @export
-#'
-#' @examples
 data_quality <- function(.deps) {
   required <- c(
     "assessments", "Client", "Project", "Contacts", "Disabilities",

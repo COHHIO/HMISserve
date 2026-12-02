@@ -1,4 +1,3 @@
-#' @export
 project_evaluation <- function(
   Project,
   Funder,

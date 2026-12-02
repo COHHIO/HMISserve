@@ -6,6 +6,16 @@
 \usage{
 dq_psh_check_exit_destination(served_in_date_range, vars, guidance = NULL)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Possibly Incorrect Exits in PSH
 }

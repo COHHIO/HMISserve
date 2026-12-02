@@ -11,6 +11,18 @@ dq_dkr_months_times_homeless(
   guidance = NULL
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{rm_dates}{Report date range.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Don't Know/Prefers Not to Answer Months or Times Homeless
 }
