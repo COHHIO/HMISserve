@@ -27,13 +27,16 @@ jobs:
 
       - uses: r-lib/actions/setup-r@v2
         with:
-          r-version: release
+          r-version: "4.5"
           use-public-rspm: true
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y libgit2-1.9
+          sudo apt-get install -y \
+            libgit2-1.9 \
+            libcurl4-openssl-dev \
+            libssl-dev
 
       - name: Verify libgit2
         run: |
