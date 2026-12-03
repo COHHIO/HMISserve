@@ -12,6 +12,17 @@ client_counts(
   rm_dates
 )
 }
+\arguments{
+\item{Project}{HMIS Project table.}
+
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+
+\item{Disabilities}{HMIS Disabilities table.}
+
+\item{Referrals}{Referral records.}
+
+\item{rm_dates}{Report date range.}
+}
 \description{
 Title
 }

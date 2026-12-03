@@ -6,6 +6,16 @@
 \usage{
 dq_hh_missing_rel_to_hoh(served_in_date_range, vars, guidance = NULL)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Households with Missing Relationship to Head of Household
 }

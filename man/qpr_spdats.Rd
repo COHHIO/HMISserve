@@ -12,6 +12,17 @@ qpr_spdats(
   data_types
 )
 }
+\arguments{
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+
+\item{Project}{HMIS Project table.}
+
+\item{Regions}{Lookup of projects to regions.}
+
+\item{Scores}{Assessment scores table.}
+
+\item{data_types}{Expected column types.}
+}
 \description{
 Title
 }

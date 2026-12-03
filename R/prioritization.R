@@ -5,7 +5,6 @@
 #' @param Referrals \code{(data.frame)} See `load_export`
 #' @param Scores \code{(data.frame)} See `load_export`
 #' @seealso load_export, cohorts
-#' @inheritParams R6Classes
 #' @inheritParams data_quality_tables
 #' @export
 #'

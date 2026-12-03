@@ -7,7 +7,16 @@
 dq_incorrect_path_contact_date(served_in_date_range, Contacts, rm_dates, vars)
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
 \item{Contacts}{\code{(data.frame)} From the HUD CSV Export}
+
+\item{rm_dates}{Report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Every adult or head of household should have a Living Situation contact record where the Contact Date matches the Entry Date. This would represent the initial contact made with the client.

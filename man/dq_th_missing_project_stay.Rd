@@ -6,6 +6,16 @@
 \usage{
 dq_th_missing_project_stay(served_in_date_range, vars, guidance = NULL)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Missing Project Stay or Incorrect Destination for TH
 }

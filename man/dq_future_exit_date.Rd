@@ -6,6 +6,16 @@
 \usage{
 dq_future_exit_date(served_in_date_range, vars, guidance)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 This client's Exit Date is a date in the future. Please enter the exact date the client left your program. If this client has not yet exited, delete the Exit and then enter the Exit Date once the client is no longer in your program.
 }

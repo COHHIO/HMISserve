@@ -6,6 +6,16 @@
 \usage{
 dq_referrals_outstanding(served_in_date_range, Referrals, vars)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{Referrals}{Referral records.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Old Outstanding Referrals
 }

@@ -6,6 +6,16 @@
 \usage{
 dq_missing_county_prior(served_in_date_range, mahoning_projects, vars)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{mahoning_projects}{Project IDs in the Mahoning region.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Missing County Prior
 }

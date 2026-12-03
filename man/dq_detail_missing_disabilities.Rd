@@ -11,6 +11,18 @@ dq_detail_missing_disabilities(
   guidance = NULL
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{Disabilities}{HMIS Disabilities table.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Missing Disabilities and Conflicting Disability of Long Duration
 }

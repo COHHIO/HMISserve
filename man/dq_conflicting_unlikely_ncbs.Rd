@@ -11,6 +11,18 @@ dq_conflicting_unlikely_ncbs(
   guidance
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 \itemize{
 \item{Conflicting NCBs}{  If the user answered 'Yes' to 'Non-cash benefits from any source', then there should be a Non-cash benefits subassessment where it indicates which type of income the client is receiving. Similarly if the user answered 'No', then there should not be any non-cash records that say the client is receiving that type of benefit}

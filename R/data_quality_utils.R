@@ -47,10 +47,7 @@ projects_current_hmis <- function (Project,
 
 #' Title
 #'
-#' @return
 #' @export
-#'
-#' @examples
 make_vars <- function() {
   vars <- list()
   vars$prep <- c(
@@ -88,7 +85,6 @@ make_vars <- function() {
 #' @param HealthAndDV \code{(data.frame)} Health and Domestic Violence data.
 #' @param vars \code{(list)} A list of variables to include.
 #' @param rm_dates \code{(list)} A list containing date ranges with elements `calc$data_goes_back_to` and `meta_HUDCSV$Export_End`.
-#' @param app_env \code{(environment)} Instead of providing all arguments with NULL defaults, `app_env` with all arguments saved internally can be provided.
 #'
 #' @return \code{(data.frame)} A data frame of clients served in the specified date range.
 #' @export
@@ -3038,22 +3034,6 @@ dq_ssvf_missing_percent_ami <- function(ssvf_served_in_date_range, vars, guidanc
   return(ssvf_missing_vamc)
 }
 
-# #' Find enrollments without a referral
-# #'
-# #' @param served_in_date_range
-# #' @param vars
-# #' @param guidance
-# #' @param app_env
-# #'
-# #' @return
-# #' @export
-# #'
-# #' @examples
-# dq_missing_referral <- function(served_in_date_range, Referrals, vars, guidance = NULL, app_env = get_app_env(e = rlang::caller_env())) {
-#   if (is_app_env(app_env))
-#     app_env$set_parent(missing_fmls())
-#
-# }
 
 # AP No Recent Referrals --------------------------------------------------
 

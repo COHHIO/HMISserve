@@ -13,9 +13,18 @@ overlaps(
 )
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
 \item{p_types}{\code{(numeric)} Project Types for which to check for overlaps between.}
 
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+
 \item{unsh}{Flag for if clients are unsheltered or not}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 This function returns a data frame of clients that have overlapping project stays

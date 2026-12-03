@@ -6,6 +6,18 @@
 \usage{
 dq_check_eligibility(served_in_date_range, mahoning_projects, vars, rm_dates)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{mahoning_projects}{Project IDs in the Mahoning region.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{rm_dates}{Report date range.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 The Residence Prior may suggest that the project is serving ineligible households, the household was entered into the wrong project, or the Residence Prior at Entry is incorrect.
 }

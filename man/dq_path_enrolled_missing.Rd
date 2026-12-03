@@ -6,6 +6,14 @@
 \usage{
 dq_path_enrolled_missing(served_in_date_range, vars)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Users must indicate the PATH Enrollment Date at Entry, Exit when creating an Interim
 }

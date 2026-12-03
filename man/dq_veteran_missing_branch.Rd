@@ -8,6 +8,13 @@ dq_veteran_missing_branch(ssvf_served_in_date_range, guidance, vars)
 }
 \arguments{
 \item{ssvf_served_in_date_range}{See \code{ssvf_served_in_date_range}}
+
+\item{guidance}{Guidance text for each issue type.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Check for missing Branch on clients who are Veterans

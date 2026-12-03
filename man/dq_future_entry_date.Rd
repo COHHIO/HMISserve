@@ -6,6 +6,16 @@
 \usage{
 dq_future_entry_date(rm_dates, vars, guidance)
 }
+\arguments{
+\item{rm_dates}{Report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Users should not be entering a client into a project on a date in the future. If the Entry Date is correct, there is no action needed, but going forward, please be sure that your data entry workflow is correct according to your project type.
 }

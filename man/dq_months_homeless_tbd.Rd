@@ -11,6 +11,18 @@ dq_months_homeless_tbd(
   guidance = NULL
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{rm_dates}{Report date range.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Number of Months Homeless Can Be Determined
 }

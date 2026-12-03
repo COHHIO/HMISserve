@@ -6,6 +6,17 @@
 \usage{
 vets(Client, Enrollment_extra_Client_Exit_HH_CL_AaE, Project, VeteranCE, tay)
 }
+\arguments{
+\item{Client}{HMIS Client table.}
+
+\item{Enrollment_extra_Client_Exit_HH_CL_AaE}{Enrollment table joined with client, exit and household data.}
+
+\item{Project}{HMIS Project table.}
+
+\item{VeteranCE}{Veteran coordinated entry records.}
+
+\item{tay}{Logical; limit to transition-age youth.}
+}
 \description{
 Title
 }

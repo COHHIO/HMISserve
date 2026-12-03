@@ -8,6 +8,13 @@ dq_ssvf_missing_percent_ami(ssvf_served_in_date_range, vars, guidance)
 }
 \arguments{
 \item{ssvf_served_in_date_range}{See \code{ssvf_served_in_date_range}}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Check for missing Percent AMI on clients who are Veterans

@@ -6,6 +6,18 @@
 \usage{
 dq_check_disability_ssi(served_in_date_range, IncomeBenefits, vars, guidance)
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 If a Client is receiving SSI or SSDI for THEIR OWN disability, that disability should be indicated in the Disabling Conditions data elements. If an adult is receiving SSI or SSDI benefits on behalf a minor child, then there is no action needed.
 }

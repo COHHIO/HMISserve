@@ -11,7 +11,14 @@ dq_services_rent_paid_no_move_in(
 )
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
 \item{Services_enroll_extras}{Custom data frame with Services and Enrollments}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 This client does not have a valid Move-In Date, but there is at least one rent/deposit payment Service Transaction recorded for this program.  Until a Move-In Date is entered, this client will continue to be counted as literally homeless while in your program. Move-in dates must be on or after the Entry Date. If a client is housed then returns to homelessness while in your program, they need to be exited from their original Entry and re-entered in a new one that has no Move-In Date until they are re-housed.

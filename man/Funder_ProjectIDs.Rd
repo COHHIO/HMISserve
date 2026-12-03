@@ -7,6 +7,8 @@
 Funder_ProjectIDs(Funder, fund_regex = "^VA")
 }
 \arguments{
+\item{Funder}{Funder identifier.}
+
 \item{fund_regex}{\code{(character)} regular expression. **Default: \code{"^VA"} for VA funded projects}
 }
 \value{

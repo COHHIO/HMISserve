@@ -19,11 +19,21 @@ prioritization(
 \arguments{
 \item{co_clients_served}{\code{(data.frame)} See \code{cohorts}}
 
+\item{Disabilities}{HMIS Disabilities table.}
+
 \item{Enrollment_extra_Client_Exit_HH_CL_AaE}{\code{(data.frame)} See \code{load_export}}
+
+\item{HealthAndDV}{HMIS HealthAndDV table.}
+
+\item{IncomeBenefits}{HMIS IncomeBenefits table.}
+
+\item{Project}{HMIS Project table.}
 
 \item{Referrals}{\code{(data.frame)} See \code{load_export}}
 
 \item{Scores}{\code{(data.frame)} See \code{load_export}}
+
+\item{data_types}{Expected column types.}
 }
 \description{
 Create the prioritization list

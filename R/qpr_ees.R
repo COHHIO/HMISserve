@@ -2,17 +2,9 @@
 
 #' Title
 #'
-#' @param Enrollment_extra_Client_Exit_HH_CL_AaE
-#' @param Services_enroll_extras
-#' @param enrollment_small
-#' @param project_small
-#' @param destinations
-#' @param IncomeBenefits
+#' @inheritParams data_quality_tables
 #'
-#' @return
 #' @export
-#'
-#' @examples
 qpr_ees <- function(
     Enrollment_extra_Client_Exit_HH_CL_AaE,
     Project,

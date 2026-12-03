@@ -7,7 +7,16 @@
 dq_missing_path_contact(served_in_date_range, Contacts, rm_dates, vars)
 }
 \arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
 \item{Contacts}{\code{(data.frame)} From the HUD CSV Export}
+
+\item{rm_dates}{Report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+}
+\value{
+A data frame of flagged records.
 }
 \description{
 Every adult or Head of Household must have a Living Situation contact record. If you see a record there but there is no Date of Contact, saving the Date of Contact will correct this issue. This is a high priority DQ issue.

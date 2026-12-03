@@ -11,6 +11,18 @@ dq_missing_approx_date_homeless(
   rm_dates = NULL
 )
 }
+\arguments{
+\item{served_in_date_range}{Enrollments served in the report date range.}
+
+\item{vars}{Column and variable groupings used by the check.}
+
+\item{guidance}{Guidance text for each issue type.}
+
+\item{rm_dates}{Report date range.}
+}
+\value{
+A data frame of flagged records.
+}
 \description{
 Find Missing Date Homeless
 }
