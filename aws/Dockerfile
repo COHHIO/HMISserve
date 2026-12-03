@@ -36,6 +36,9 @@ COPY renv.lock /tmp/renv.lock
 RUN R -e "options(timeout=1200); install.packages('duckdb', repos='https://p3m.dev/cran/__linux__/noble/latest')"
 RUN R -e "stopifnot(as.character(packageVersion('duckdb')) == '2.0.1')"
 
+RUN R -e "options(timeout=1200); install.packages('paws', repos='https://p3m.dev/cran/__linux__/noble/latest')"
+RUN R -e "lf <- jsonlite::fromJSON('/tmp/renv.lock')[['Packages']]; p <- grep('^paws', names(lf), value=TRUE); print(data.frame(pkg=p, installed=vapply(p, function(x) as.character(packageVersion(x)), ''), lockfile=vapply(p, function(x) lf[[x]][['Version']], ''), row.names=NULL))"
+
 RUN R -e "options(timeout=1200, repos=c(CRAN='https://p3m.dev/cran/__linux__/noble/latest')); renv::restore(lockfile='/tmp/renv.lock', library='/usr/local/lib/R/site-library', prompt=FALSE)"
 
 # Install HMISserve from the build context without touching the pinned
