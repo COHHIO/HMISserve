@@ -33,7 +33,7 @@ RUN R -e "install.packages('renv', repos = 'https://p3m.dev/cran/__linux__/noble
 
 COPY renv.lock /tmp/renv.lock
 
-RUN R -e "options(timeout = 1200); renv::restore(lockfile = '/tmp/renv.lock', library = '/usr/local/lib/R/site-library', prompt = FALSE)"
+RUN R -e "options(timeout=1200, repos=c(CRAN='https://p3m.dev/cran/__linux__/noble/latest')); renv::restore(lockfile='/tmp/renv.lock', library='/usr/local/lib/R/site-library', prompt=FALSE)"
 
 # Install HMISserve from the build context without touching the pinned
 # dependencies (the PR's code, or master's code on master builds)
