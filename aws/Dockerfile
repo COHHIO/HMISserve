@@ -17,12 +17,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libssh2-1-dev \
     libssl-dev \
     libtiff5-dev \
+    libuv1-dev \
+    libx11-dev \
     libxml2-dev \
     make \
     pandoc \
     zlib1g-dev \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Restore the exact package set recorded in renv.lock (CRAN versions from a
 # dated P3M snapshot, GitHub packages at pinned commit SHAs).
