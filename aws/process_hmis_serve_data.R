@@ -10,6 +10,7 @@ library(stringr)
 
 # Set up logging
 logger::log_info("Starting HMIS serving job")
+logger::log_info("Run date: {format(HMISserve:::run_date())}")
 
 # Error handling wrapper
 tryCatch({

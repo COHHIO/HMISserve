@@ -69,13 +69,13 @@ vets <- function(Client,
 
   CurrentVeterans <- VeteranHHs |>
     dplyr::filter((ProjectType %in% c(0, 1, 2, 4, 8, 12) & (
-      EntryDate <= Sys.Date() &
-        (is.na(ExitDate) | ExitDate > Sys.Date())
+      EntryDate <= run_date() &
+        (is.na(ExitDate) | ExitDate > run_date())
     )) |
       (ProjectType %in% c(3, 9, 13) & (
-        MoveInDate <= Sys.Date() &
+        MoveInDate <= run_date() &
           (is.na(ExitDate) |
-             ExitDate > Sys.Date())
+             ExitDate > run_date())
       ))) |>
     dplyr::mutate(ProjectRegion = dplyr::if_else(is.na(ProjectRegion),
                                                  -1, # must be numeric - Projects with NA regions are those outside of the Balance of State
@@ -91,10 +91,10 @@ vets <- function(Client,
     dplyr::mutate(
       EngagementStatus = dplyr::case_when(
         !is.na(PHTrack) & PHTrack != "None" &
-          ExpectedPHDate >= Sys.Date() ~ "Has Current Housing Plan",
+          ExpectedPHDate >= run_date() ~ "Has Current Housing Plan",
         is.na(PHTrack) | PHTrack == "None" |
           (!is.na(PHTrack) & (
-            ExpectedPHDate < Sys.Date() |
+            ExpectedPHDate < run_date() |
               is.na(ExpectedPHDate)
           )) ~ "No Current Housing Plan"
       )
@@ -179,7 +179,7 @@ vets <- function(Client,
     dplyr::mutate(HasPlan = dplyr::if_else(
       !is.na(PHTrack) & PHTrack != "None" &
         !is.na(ExpectedPHDate) &
-        ExpectedPHDate >= Sys.Date(),
+        ExpectedPHDate >= run_date(),
       1,
       0
     )) |>

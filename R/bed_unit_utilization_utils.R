@@ -60,7 +60,7 @@ unit_capacity <- function(interval, x, multiplier_col = "BedInventory") {
 #' @export
 
 nth_Month <- function(n) {
-  d <- lubridate::`%m-%`(lubridate::floor_date(Sys.Date(), "months"), lubridate:::months.numeric(n))
+  d <- lubridate::`%m-%`(lubridate::floor_date(run_date(), "months"), lubridate:::months.numeric(n))
   out <- lubridate::interval(d, lubridate::ceiling_date(d, "months") - 1)
   rlang::set_names(out, purrr::map(out, lubridate::int_start) |> purrr::map_chr(~paste0(as.character(lubridate::month(.x, label = TRUE)),as.character(lubridate::year(.x)))))
 }

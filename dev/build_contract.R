@@ -325,7 +325,7 @@ main <- function() {
     meta = list(
       bucket = BUCKET,
       folder = FOLDER,
-      generated = format(Sys.Date()),
+      generated = format(run_date()),
       note = paste(
         "Structure only; no data values. Set `reviewed: true` on an entry after",
         "checking its types by hand. Reruns keep reviewed schemas.",
