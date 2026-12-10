@@ -383,7 +383,7 @@ prioritization <- function(
   # replacing non-Unsheltered-Provider missings with County of the provider
   prioritization <- prioritization |>
     dplyr::left_join(Project |>
-                       dplyr::filter(!OperatingEndDate < Sys.Date() | is.na(OperatingEndDate)) |>
+                       dplyr::filter(!OperatingEndDate < run_date() | is.na(OperatingEndDate)) |>
                        dplyr::select(ProjectName, ProjectCounty), by = "ProjectName") |>
     dplyr::mutate(
       CountyGuessed = is.na(CountyServed),
