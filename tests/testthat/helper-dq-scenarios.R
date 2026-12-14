@@ -42,6 +42,39 @@ dq_run_any <- function(fn, deps) {
   fx_run_check(fn, deps)
 }
 
+# Run a check's flagging scenario, or the check on a hand-built served table.
+flag <- function(fn) dq_run_any(fn, dq_flags[[fn]]())
+run_served <- function(fn, served, ...) dq_run_any(fn, dq_with(served, ...))
+
+# The default client with one IncomeBenefits row.
+dq_income <- function(...) dq_with(fx_served(), IncomeBenefits = fx_income(...))
+
+# Every health insurance source answered "No".
+dq_no_insurance <- list(
+  Medicaid = 0, Medicare = 0, SCHIP = 0, VHAServices = 0, EmployerProvided = 0,
+  COBRA = 0, PrivatePay = 0, StateHealthIns = 0, IndianHealthServices = 0,
+  OtherInsurance = 0
+)
+
+# A shelter stay (E002) that ends during, or on the move-in date of, the same
+# person's stay in another project (E001).
+dq_exit_during <- function(type, move_in = NA, exit = "2026-05-01", destination = 116) {
+  dq_two_stays(
+    ProjectType = c(type, 0),
+    EntryDate = as.Date(c("2026-01-01", "2026-04-01")),
+    MoveInDateAdjust = as.Date(c(move_in, NA)),
+    ExitDate = as.Date(c(NA, exit)),
+    ExitAdjust = as.Date(c("2026-06-30", exit)),
+    Destination = c(NA, destination)
+  )
+}
+
+# A rapid rehousing enrollment with no move-in date.
+dq_rrh_no_move_in <- function(item = "Rental Assistance", ...) {
+  dq_with(fx_served(ProjectType = 13, ...),
+          Services_enroll_extras = fx_services(ServiceItemName = item))
+}
+
 dq_flags <- list(
   # (a) High Priority and household checks
   dq_hh_children_only = function() dq_with(fx_served(AgeAtEntry = 10)),
@@ -61,5 +94,44 @@ dq_flags <- list(
     exit <- as.Date(c("2026-03-01", "2026-04-01"))
     dq_with(dq_two_stays(ProjectType = 0, EntryDate = entry, EntryAdjust = entry,
                          ExitDate = exit, ExitAdjust = exit))
-  }
+  },
+
+  # (b) Missing-data and other Error checks
+  dq_name = function() dq_with(fx_served(FirstName = "Missing")),
+  dq_dob = function() dq_with(fx_served(DOB = NA)),
+  dq_ssn = function() dq_with(fx_served(SSN = "Missing")),
+  dq_race = function() dq_with(fx_served(RaceNone = 99)),
+  dq_sex = function() dq_with(fx_served(Sex = 99)),
+  dq_veteran = function() dq_with(fx_served(VeteranStatus = 99)),
+  dq_missing_approx_date_homeless = function() dq_with(fx_served(DateToStreetESSH = NA)),
+  dq_missing_previous_street_ESSH = function() dq_with(fx_served(LOSUnderThreshold = 1)),
+  dq_missing_prior_living_situation = function() dq_with(fx_served(LivingSituation = 99)),
+  dq_missing_months_times_homeless = function() {
+    dq_with(fx_served(TimesHomelessPastThreeYears = 99))
+  },
+  dq_missing_living_situation = function() {
+    dq_with(fx_served(ProjectType = 2, LivingSituation = 215, LengthOfStay = 2))
+  },
+  dq_detail_missing_disabilities = function() dq_with(fx_served(DisablingCondition = 99)),
+  dq_missing_county_served = function() dq_with(fx_served(CountyServed = NA)),
+  dq_missing_county_prior = function() dq_with(fx_served(CountyPrior = NA)),
+  dq_missing_hi_entry = function() dq_income(InsuranceFromAnySource = 99),
+  dq_missing_hi_exit = function() {
+    dq_income(InsuranceFromAnySource = 99, DataCollectionStage = 3)
+  },
+  dq_missing_income = function() dq_income(IncomeFromAnySource = 99),
+  dq_missing_ncbs = function() dq_income(BenefitsFromAnySource = 99),
+  dq_conflicting_income = function() {
+    dq_income(IncomeFromAnySource = 1, DataCollectionStage = 3)
+  },
+  dq_conflicting_hi_ee = function() {
+    do.call(dq_income, c(list(InsuranceFromAnySource = 1), dq_no_insurance))
+  },
+  dq_conflicting_unlikely_ncbs = function() dq_income(BenefitsFromAnySource = 1),
+  dq_psh_incorrect_destination = function() {
+    dq_with(dq_exit_during(3, move_in = "2026-05-01"))
+  },
+  dq_th_check_exit_destination = function() dq_with(dq_exit_during(2)),
+  dq_sh_check_exit_destination = function() dq_with(dq_exit_during(8)),
+  dq_services_rent_paid_no_move_in = function() dq_rrh_no_move_in()
 )

@@ -1,9 +1,6 @@
 # Family (a): High Priority and household checks (roadmap #22). Flagging
 # scenarios live in helper-dq-scenarios.R.
 
-flag <- function(fn) dq_run_any(fn, dq_flags[[fn]]())
-run_served <- function(fn, served, ...) dq_run_any(fn, dq_with(served, ...))
-
 # Children only -----------------------------------------------------------
 
 test_that("dq_hh_children_only() flags a household with no adult", {
