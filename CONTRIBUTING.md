@@ -150,6 +150,26 @@ Known gap: RminorElevated reads some inputs from a hard-coded `RME` folder
 `mod_body_mpo.R`), so changes to those do not show up in the test environment
 yet.
 
+## Pinning the run date
+
+`HMISSERVE_RUN_DATE` (`YYYY-MM-DD`) sets the date HMISserve treats as today.
+Use it only in tests and when comparing two runs on the same input snapshot.
+Never set it on the scheduled task.
+
+The pin is partial. `HMISprep::load_dates()` still uses the real clock, so
+`rm_dates` can disagree with the pinned date. For example, `data_quality()`
+selects records from `rm_dates$hc$check_dq_back_to` (real clock) to
+`run_date()` (pinned). It also reads `Export.csv` and `Exit.csv` without
+`hs_read()`, so `HMISSERVE_INPUT_PREFIX` does not freeze them.
+
+The "Run pipeline into RME_test" workflow has no input for the date. To pin a
+test run, use the command line steps above and add this to the `environment`
+list:
+
+```
+{"name":"HMISSERVE_RUN_DATE","value":"<YYYY-MM-DD>"}
+```
+
 ## After merging
 
 A merge to `master` pushes the new image as `:latest`, and the next scheduled

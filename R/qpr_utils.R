@@ -87,8 +87,8 @@ qpr_path_to_rrhpsh <- function(Enrollment_extra_Client_Exit_HH_CL_AaE, Referrals
     purrr::map(rlang::parse_expr)
 
   in_path <- Enrollment_extra_Client_Exit_HH_CL_AaE |>
-    HMIS::served_between(start = Sys.Date() - lubridate::years(1), end = lubridate::today()) |>
-    dplyr::filter(ClientEnrolledInPATH == 1 & (!is.na(ExitDate) & EntryDate > (Sys.Date() - lubridate::years(1))))
+    HMIS::served_between(start = run_date() - lubridate::years(1), end = lubridate::today()) |>
+    dplyr::filter(ClientEnrolledInPATH == 1 & (!is.na(ExitDate) & EntryDate > (run_date() - lubridate::years(1))))
   total_path <- in_path |>
     dplyr::pull(PersonalID) |>
     unique() |>

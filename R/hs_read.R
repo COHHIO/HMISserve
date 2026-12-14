@@ -95,3 +95,13 @@ hs_log_read <- function(kind, src, name) {
   logger::log_info("hs_read: {uri}")
   invisible(uri)
 }
+
+#' Date the pipeline treats as the current date
+#' @noRd
+run_date <- function() {
+  x <- Sys.getenv("HMISSERVE_RUN_DATE")
+  if (!nzchar(x)) return(Sys.Date())
+  d <- as.Date(x, format = "%Y-%m-%d")
+  if (is.na(d)) stop("HMISSERVE_RUN_DATE must be YYYY-MM-DD, got: ", x)
+  d
+}

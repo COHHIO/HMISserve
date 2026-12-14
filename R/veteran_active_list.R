@@ -96,7 +96,7 @@ vet_active <- function(
 
   currently_housed_in_psh_rrh <- vet_ees |>
     {\(x) {HMIS::stayed_between(x, start = min(x$EntryAdjust, na.rm = TRUE),
-                                end = Sys.Date())}}() |>
+                                end = run_date())}}() |>
     dplyr::filter(ProjectType %in% data_types$Project$ProjectType$ph &
                     VeteranStatus == 1) |>
     dplyr::pull(PersonalID)
@@ -467,7 +467,7 @@ vet_active <- function(
 
   vets_new_gpd <- vet_ees |>
     HMIS::entered_between(lubridate::today() - lubridate::days(90),
-                          end = Sys.Date()) |>
+                          end = run_date()) |>
     dplyr::filter(VeteranStatus == 1 &
                     stringr::str_detect(ProjectName, "GPD")) |>
     dplyr::select(
