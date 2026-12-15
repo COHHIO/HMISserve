@@ -46,6 +46,33 @@ dq_run_any <- function(fn, deps) {
 flag <- function(fn) dq_run_any(fn, dq_flags[[fn]]())
 run_served <- function(fn, served, ...) dq_run_any(fn, dq_with(served, ...))
 
+expect_clean <- function(out) {
+  testthat::expect_equal(nrow(out), 0, label = paste(deparse(substitute(out)), "rows"))
+}
+
+# A person who exits on a known date.
+dq_exited <- "2026-05-01"
+
+# A Veteran with every veteran question answered "No" or a valid value.
+dq_vet <- list(
+  VeteranStatus = 1, YearEnteredService = 2000, YearSeparated = 2005,
+  WorldWarII = 0, KoreanWar = 0, VietnamWar = 0, DesertStorm = 0,
+  AfghanistanOEF = 0, IraqOIF = 0, IraqOND = 0, OtherTheater = 0,
+  MilitaryBranch = 1, DischargeStatus = 1
+)
+
+# Deps for the SSVF checks: one SSVF enrollment, with the Client and
+# Enrollment columns that ssvf_served_in_date_range() carries over.
+dq_ssvf <- function(client = dq_vet, enrollment = list(PercentAMI = 1L, VAMCStation = "506"),
+                    served = list()) {
+  d <- fx_deps()
+  d$served_in_date_range <- do.call(fx_served, c(list(GrantType = "SSVF"), served))
+  d$ssvf_served_in_date_range <- ssvf_served_in_date_range(
+    do.call(fx_enrollment, enrollment), d$served_in_date_range, do.call(fx_client, client)
+  )
+  d
+}
+
 # The default client with one IncomeBenefits row.
 dq_income <- function(...) dq_with(fx_served(), IncomeBenefits = fx_income(...))
 
@@ -58,14 +85,15 @@ dq_no_insurance <- list(
 
 # A shelter stay (E002) that ends during, or on the move-in date of, the same
 # person's stay in another project (E001).
-dq_exit_during <- function(type, move_in = NA, exit = "2026-05-01", destination = 116) {
+dq_exit_during <- function(type, move_in = NA, exit = "2026-05-01", destination = 116, ...) {
   dq_two_stays(
     ProjectType = c(type, 0),
     EntryDate = as.Date(c("2026-01-01", "2026-04-01")),
     MoveInDateAdjust = as.Date(c(move_in, NA)),
     ExitDate = as.Date(c(NA, exit)),
     ExitAdjust = as.Date(c("2026-06-30", exit)),
-    Destination = c(NA, destination)
+    Destination = c(NA, destination),
+    ...
   )
 }
 
@@ -73,6 +101,18 @@ dq_exit_during <- function(type, move_in = NA, exit = "2026-05-01", destination 
 dq_rrh_no_move_in <- function(item = "Rental Assistance", ...) {
   dq_with(fx_served(ProjectType = 13, ...),
           Services_enroll_extras = fx_services(ServiceItemName = item))
+}
+
+# Two people in a Transitional Housing program, one in much longer.
+dq_th_stayers <- function(...) {
+  fx_served(n = 2, ProjectType = 2, EntryDate = as.Date(c("2025-01-01", "2026-04-01")), ...)
+}
+
+# A PATH enrollment from before outreach_to_cls with one contact on `contact`.
+dq_path_contact <- function(contact, entry = "2024-01-01") {
+  entry <- as.Date(entry)
+  dq_with(fx_served(GrantType = "PATH", EntryDate = entry, EntryAdjust = entry),
+          Contacts = fx_contacts(ContactDate = as.Date(contact)))
 }
 
 dq_flags <- list(
@@ -133,5 +173,106 @@ dq_flags <- list(
   },
   dq_th_check_exit_destination = function() dq_with(dq_exit_during(2)),
   dq_sh_check_exit_destination = function() dq_with(dq_exit_during(8)),
-  dq_services_rent_paid_no_move_in = function() dq_rrh_no_move_in()
+  dq_services_rent_paid_no_move_in = function() dq_rrh_no_move_in(),
+
+  # (c) Warnings
+  dq_check_disability_ssi = function() {
+    dq_with(fx_served(DisablingCondition = 0), IncomeBenefits = fx_income(SSI = 1L))
+  },
+  dq_check_eligibility = function() {
+    dq_with(fx_served(ProjectType = 3, LivingSituation = 205, LengthOfStay = 4))
+  },
+  dq_date_homeless_after_entry = function() {
+    dq_with(fx_served(DateToStreetESSH = fx_entry(fx_as_of) + 30))
+  },
+  dq_dkr_LoS = function() dq_with(fx_served(LengthOfStay = 8)),
+  dq_dkr_client_veteran_info = function() {
+    dq_ssvf(client = utils::modifyList(dq_vet, list(WorldWarII = 9)))
+  },
+  dq_dkr_destination = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = 8))
+  },
+  dq_dkr_months_times_homeless = function() {
+    dq_with(fx_served(MonthsHomelessPastThreeYears = 9))
+  },
+  dq_dkr_prior_living_situation = function() dq_with(fx_served(LivingSituation = 9)),
+  dq_invalid_months_times_homeless = function() {
+    dq_with(fx_served(MonthsHomelessPastThreeYears = 105))
+  },
+  dq_months_homeless_tbd = function() {
+    dq_with(fx_served(MonthsHomelessPastThreeYears = 99))
+  },
+  dq_mahoning_ce_60_days = function() {
+    dq_with(fx_served(), mahoning_projects = fx_mahoning_projects(1, ProjectTypeCode = "Coordinated Entry"))
+  },
+  dq_missing_destination = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = NA))
+  },
+  dq_psh_check_exit_destination = function() {
+    dq_with(dq_exit_during(3, move_in = "2026-02-01"))
+  },
+  dq_rrh_check_exit_destination = function() {
+    dq_with(dq_exit_during(13, move_in = dq_exited))
+  },
+  dq_psh_missing_project_stay = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = 3))
+  },
+  dq_rrh_missing_project_stay = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = 435, RentalSubsidyType = 431))
+  },
+  dq_sh_missing_project_stay = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = 118))
+  },
+  dq_th_missing_project_stay = function() {
+    dq_with(fx_served(ExitDate = as.Date(dq_exited), Destination = 2))
+  },
+  dq_referrals_outstanding = function() {
+    dq_with(fx_served(), Referrals = fx_referrals(1, R_ReferralDaysElapsed = 20, R_DaysInQueue = 20))
+  },
+  dq_services_on_non_hoh = function() dq_with(fx_served(RelationshipToHoH = 2)),
+  dq_th_stayers_bos = function() dq_with(dq_th_stayers()),
+  dq_without_spdats = function() dq_with(fx_served(), Scores = fx_scores(0)),
+
+  # (c) PATH
+  dq_SOAR_missing_at_exit = function() {
+    dq_with(fx_served(GrantType = "PATH"), IncomeBenefits = fx_income(DataCollectionStage = 3))
+  },
+  dq_incorrect_path_contact_date = function() dq_path_contact(contact = "2024-02-01"),
+  dq_path_enrolled_missing = function() {
+    dq_with(fx_served(GrantType = "PATH", ExitDate = as.Date(dq_exited), ClientEnrolledInPATH = 99))
+  },
+  dq_path_missing_los_res_prior = function() {
+    dq_with(fx_served(ClientEnrolledInPATH = 1, LengthOfStay = 99))
+  },
+  dq_path_no_status_at_exit = function() {
+    dq_with(fx_served(GrantType = "PATH", ExitDate = as.Date(dq_exited), ClientEnrolledInPATH = 1))
+  },
+  dq_path_reason_missing = function() {
+    dq_with(fx_served(GrantType = "PATH", ClientEnrolledInPATH = 0))
+  },
+  dq_path_status_determination = function() {
+    dq_with(fx_served(GrantType = "PATH", ClientEnrolledInPATH = 1))
+  },
+
+  # (c) SSVF
+  dq_referrals_on_hh_members_ssvf = function() {
+    dq_with(fx_served(RelationshipToHoH = 2, GrantType = "SSVF"),
+            Referrals = fx_referrals(1, R_ReferredProjectName = "Fixture SSVF"))
+  },
+  dq_services_on_hh_members_ssvf = function() {
+    dq_with(fx_served(RelationshipToHoH = 2, GrantType = "SSVF"))
+  },
+  dq_ssvf_missing_percent_ami = function() dq_ssvf(enrollment = list(PercentAMI = 1L)),
+  dq_veteran_missing_branch = function() {
+    dq_ssvf(utils::modifyList(dq_vet, list(MilitaryBranch = NA)))
+  },
+  dq_veteran_missing_discharge_status = function() {
+    dq_ssvf(utils::modifyList(dq_vet, list(DischargeStatus = NA)))
+  },
+  dq_veteran_missing_year_entered = function() {
+    dq_ssvf(utils::modifyList(dq_vet, list(YearEnteredService = NA)))
+  },
+  dq_veteran_missing_year_separated = function() {
+    dq_ssvf(utils::modifyList(dq_vet, list(WorldWarII = NA)))
+  }
 )
