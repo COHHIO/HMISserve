@@ -24,6 +24,11 @@ dq_run_any <- function(fn, deps) {
       # The check selects ProjectID, so the Look must return it even though
       # col_types doesn't list it.
       if (name == "Future_Entry") out$ProjectID <- character()
+      # A real Look returns only the columns in col_types; extras would
+      # collide with the served table's columns in the join.
+      if (!is.null(deps$looks[[name]])) {
+        return(deps$looks[[name]][intersect(names(deps$looks[[name]]), names(out))])
+      }
       out
     },
     .package = "HMISserve"
@@ -35,11 +40,35 @@ dq_run_any <- function(fn, deps) {
   list2env(deps[globals], envir = globalenv())
   withr::defer(rm(list = globals, envir = globalenv()))
 
+  # Four future-date checks read guidance keys that R/guidance.R lacks, so
+  # without these they drop the Guidance column and error (see
+  # dq_missing_guidance in test-dq-harness.R).
+  for (key in c("future_assessment", "future_harp", "future_homeless_start_date", "future_movein")) {
+    deps$guidance[[key]] <- rlang::`%||%`(deps$guidance[[key]], key)
+  }
   deps$data_types <- HMISprep::data_types
   # This guidance entry is R code that dq_overlaps() evaluates, so the
   # fixture's echo-the-key value won't do.
   deps$guidance$project_stays_eval <- '"project_stays_eval"'
   fx_run_check(fn, deps)
+}
+
+# Deps plus the rows a Looker file returns. `looks` is a named list of tibbles
+# keyed by the name the check passes to hs_read().
+dq_with_looks <- function(looks, deps = dq_with(fx_served())) {
+  deps$looks <- looks
+  deps
+}
+
+# One Looker row for a future-date check. Dates far from today keep the
+# tests from depending on when they run.
+dq_future <- as.Date("2099-01-01")
+dq_past <- as.Date("2000-01-01")
+dq_look <- function(...) {
+  tibble::tibble(
+    UniqueID = "U001", PersonalID = "P001", EnrollmentID = fx_served()$EnrollmentID,
+    ProjectName = fx_served()$ProjectName, ProjectID = fx_served()$ProjectID, ...
+  )
 }
 
 # Run a check's flagging scenario, or the check on a hand-built served table.
@@ -274,5 +303,29 @@ dq_flags <- list(
   },
   dq_veteran_missing_year_separated = function() {
     dq_ssvf(utils::modifyList(dq_vet, list(WorldWarII = NA)))
+  },
+
+  # (d) Future-date checks
+  dq_future_assessment_date = function() {
+    dq_with_looks(list(Future_Assessments = dq_look(AssessmentDate = dq_future)))
+  },
+  dq_future_entry_date = function() {
+    dq_with_looks(list(Future_Entry = dq_look(EntryDate = dq_future, CreatedDate = dq_past)))
+  },
+  dq_future_exit_date = function() {
+    dq_with_looks(list(Future_Exits = dq_look(ExitDate = dq_future)))
+  },
+  dq_future_harp_date = function() {
+    dq_with_looks(list(Future_HARP = dq_look(AssessmentDate = dq_future, AddedDate = dq_past)))
+  },
+  dq_future_homeless_start_date = function() {
+    dq_with_looks(list(Future_ApproxHomelessDate = dq_look(
+      ApproximateDateHomeless = dq_future, AddedDate = dq_past
+    )))
+  },
+  dq_future_move_in_date = function() {
+    dq_with_looks(list(Future_MoveInDate = dq_look(
+      MoveInDate = dq_future, CreatedDate = dq_past, EntryDate = dq_past
+    )))
   }
 )
