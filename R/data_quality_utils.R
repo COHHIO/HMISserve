@@ -2058,7 +2058,7 @@ dq_conflicting_income <- function(served_in_date_range, IncomeBenefits, vars, gu
                   Guidance = guidance$conflicting_income) |>
     dplyr::select(dplyr::all_of(vars$we_want))
 
-  dplyr::bind_rows(conflicting_income_exit, conflicting_income_exit)
+  dplyr::bind_rows(conflicting_income_entry, conflicting_income_exit)
 
 }
 
