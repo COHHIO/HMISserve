@@ -131,14 +131,12 @@ test_that("dq_missing_ncbs() flags an unanswered question", {
 })
 
 test_that("dq_conflicting_income() flags yes with no source at exit", {
-  expect_equal(unique(flag("dq_conflicting_income")$Issue),
+  expect_equal(flag("dq_conflicting_income")$Issue,
                "Conflicting Income yes/no at Exit")
   expect_clean(dq_run_any("dq_conflicting_income", dq_income()))
 })
 
 test_that("dq_conflicting_income() flags yes with no source at entry", {
-  # TODO: add the issue link.
-  skip("Entry rows are dropped: bind_rows() is given the exit rows twice")
   out <- dq_run_any("dq_conflicting_income", dq_income(IncomeFromAnySource = 1))
   expect_equal(out$Issue, "Conflicting Income yes/no at Entry")
 })
