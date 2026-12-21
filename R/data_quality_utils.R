@@ -1949,7 +1949,7 @@ dq_without_spdats <- function(served_in_date_range, Funder, Scores, Scores_enrol
     ) |>
     dplyr::select(dplyr::all_of(vars$we_want))
 
-  out <- dplyr::bind_rows(harp_on_child, lh_without_spdat, entered_ph_without_spdat, va_funded)
+  out <- dplyr::bind_rows(harp_on_child, lh_without_spdat, entered_ph_without_spdat)
 
   out
 }
