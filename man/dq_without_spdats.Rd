@@ -8,9 +8,9 @@ dq_without_spdats(
   served_in_date_range,
   Funder,
   Scores,
+  Scores_enrollments,
   rm_dates,
-  vars,
-  unsh = FALSE
+  vars
 )
 }
 \arguments{
@@ -20,11 +20,11 @@ dq_without_spdats(
 
 \item{Scores}{HUD Export data frame}
 
+\item{Scores_enrollments}{\code{(data.frame)} Enrollment-level scores, joined to the enrollments they were recorded under.}
+
 \item{rm_dates}{Report date range.}
 
 \item{vars}{Column and variable groupings used by the check.}
-
-\item{unsh}{Flag for counting unsheltered clients without SPDATs}
 }
 \value{
 A data frame of flagged records.

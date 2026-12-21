@@ -8,8 +8,7 @@ overlaps(
   served_in_date_range,
   p_types = data_types$Project$ProjectType$ph,
   vars,
-  guidance,
-  unsh = FALSE
+  guidance
 )
 }
 \arguments{
@@ -20,8 +19,6 @@ overlaps(
 \item{vars}{Column and variable groupings used by the check.}
 
 \item{guidance}{Guidance text for each issue type.}
-
-\item{unsh}{Flag for if clients are unsheltered or not}
 }
 \value{
 A data frame of flagged records.

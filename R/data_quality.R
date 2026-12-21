@@ -32,7 +32,7 @@ data_quality <- function(.deps) {
     "Enrollment_extra_Client_Exit_HH_CL_AaE", "Funder",
     "guidance", "HealthAndDV", "IncomeBenefits", "Inventory",
     "living_situation", "mahoning_projects", "rm_dates",
-    "Referrals", "Referrals_full", "Scores", "Services_enroll_extras", "Users",
+    "Referrals", "Referrals_full", "Scores", "Scores_enrollments", "Services_enroll_extras", "Users",
     "vars", "living_situation", "guidance", "check_fns"
   )
 

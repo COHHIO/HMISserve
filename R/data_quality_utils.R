@@ -1856,10 +1856,10 @@ dq_future_homeless_start_date <- function(served_in_date_range, assessments, var
 #' }
 #' @inherit data_quality_tables params return
 #' @param Scores HUD Export data frame
-#' @param unsh Flag for counting unsheltered clients without SPDATs
+#' @param Scores_enrollments \code{(data.frame)} Enrollment-level scores, joined to the enrollments they were recorded under.
 #' @export
 
-dq_without_spdats <- function(served_in_date_range, Funder, Scores, rm_dates, vars, unsh = FALSE) {
+dq_without_spdats <- function(served_in_date_range, Funder, Scores, Scores_enrollments, rm_dates, vars) {
   va_funded <- Funder_ProjectIDs(Funder)
 
   no_va <- served_in_date_range |>
@@ -1950,8 +1950,6 @@ dq_without_spdats <- function(served_in_date_range, Funder, Scores, rm_dates, va
     dplyr::select(dplyr::all_of(vars$we_want))
 
   out <- dplyr::bind_rows(harp_on_child, lh_without_spdat, entered_ph_without_spdat, va_funded)
-  if (unsh && must_sp())
-    out <- dplyr::bind_rows(lh_without_spdat, harp_on_child)
 
   out
 }
@@ -2122,11 +2120,10 @@ dq_missing_income <- function(served_in_date_range, IncomeBenefits, vars, guidan
 #' @title Find Overlapping Project Stays on the Same Day
 #' @family Clarity Checks
 #' @family DQ: Overlapping Enrollment/Move-In Dates
-#' @param unsh Flag to check unsheltered clients
 #' @inherit dq_overlaps params return description
 #' @export
 overlaps_same_day <- function(served_in_date_range, vars, guidance,
-                              data_types, unsh = FALSE) {
+                              data_types) {
   out <- served_in_date_range |>
     dplyr::filter((ProjectType == 13 & MoveInDateAdjust == ExitDate) |
                     ProjectType != 13) |>
@@ -2198,10 +2195,9 @@ sum_enroll_overlap <- function(PersonalID, EnrollmentID, Stay) {
 #' @family Unsheltered Checks
 #' @family ServicePoint Checks
 #' @family DQ: Overlapping Enrollment/Move-In Dates
-#' @param unsh Flag for if clients are unsheltered or not
 #' @inherit dq_overlaps params return description
 #' @export
-overlaps <- function(served_in_date_range, p_types = data_types$Project$ProjectType$ph, vars, guidance, unsh = FALSE) {
+overlaps <- function(served_in_date_range, p_types = data_types$Project$ProjectType$ph, vars, guidance) {
   project_types <- list()
   project_types$ph <- c(3, 9, 13)
 
