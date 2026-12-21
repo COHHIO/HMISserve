@@ -1856,6 +1856,7 @@ dq_future_homeless_start_date <- function(served_in_date_range, assessments, var
 #' }
 #' @inherit data_quality_tables params return
 #' @param Scores HUD Export data frame
+#' @param Scores_enrollments \code{(data.frame)} Enrollment-level scores, joined to the enrollments they were recorded under.
 #' @export
 
 dq_without_spdats <- function(served_in_date_range, Funder, Scores, Scores_enrollments, rm_dates, vars) {

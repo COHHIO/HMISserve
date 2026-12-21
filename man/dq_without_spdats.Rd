@@ -20,6 +20,8 @@ dq_without_spdats(
 
 \item{Scores}{HUD Export data frame}
 
+\item{Scores_enrollments}{\code{(data.frame)} Enrollment-level scores, joined to the enrollments they were recorded under.}
+
 \item{rm_dates}{Report date range.}
 
 \item{vars}{Column and variable groupings used by the check.}
