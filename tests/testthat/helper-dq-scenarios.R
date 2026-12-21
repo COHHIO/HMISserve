@@ -35,7 +35,7 @@ dq_run_any <- function(fn, deps) {
   )
   # Some checks read these as globals instead of arguments, as the pipeline
   # script happens to define them.
-  globals <- c("Project", "Scores_enrollments")
+  globals <- c("Project")
   stopifnot(!any(vapply(globals, exists, TRUE, envir = globalenv(), inherits = FALSE)))
   list2env(deps[globals], envir = globalenv())
   withr::defer(rm(list = globals, envir = globalenv()))

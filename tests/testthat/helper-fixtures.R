@@ -574,7 +574,7 @@ fx_check_fns <- function() {
   ns <- asNamespace("HMISserve")
   all <- grep("^dq_", ls(ns, all.names = TRUE), value = TRUE)
   skip <- c(grep("^dq_future_", all, value = TRUE),
-            "dq_overlaps", "dq_check_eligibility", "dq_without_spdats")
+            "dq_overlaps", "dq_check_eligibility")
   setdiff(all, skip)
 }
 

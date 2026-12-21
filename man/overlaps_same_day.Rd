@@ -4,13 +4,7 @@
 \alias{overlaps_same_day}
 \title{Find Overlapping Project Stays on the Same Day}
 \usage{
-overlaps_same_day(
-  served_in_date_range,
-  vars,
-  guidance,
-  data_types,
-  unsh = FALSE
-)
+overlaps_same_day(served_in_date_range, vars, guidance, data_types)
 }
 \arguments{
 \item{served_in_date_range}{Enrollments served in the report date range.}
@@ -20,8 +14,6 @@ overlaps_same_day(
 \item{guidance}{Guidance text for each issue type.}
 
 \item{data_types}{Expected column types.}
-
-\item{unsh}{Flag to check unsheltered clients}
 }
 \value{
 A data frame of flagged records.
