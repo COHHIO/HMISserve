@@ -6,13 +6,12 @@
 # can't slip in unnoticed.
 
 # Producers with their output tests in place.
-output_tested <- c("qpr_spdats")
+output_tested <- c("qpr_spdats", "bed_unit_utilization", "client_counts")
 
 # Producers #23 still has to cover. Each PR moves its producers up to
 # `output_tested`; this list is empty when the issue closes.
 output_pending <- c(
-  "bed_unit_utilization", "client_counts", "qpr_ees", "prioritization",
-  "vets", "vet_active", "data_quality_summary"
+  "qpr_ees", "prioritization", "vets", "vet_active", "data_quality_summary"
 )
 
 # Outside #23's scope. Decide where these belong before 1.0.
