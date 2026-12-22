@@ -220,3 +220,16 @@ test_that("a scenario set through fx_deps() reaches the check", {
   out <- fx_run_check("dq_detail_missing_disabilities", d)
   expect_equal(out$Issue, "Conflicting Disability of Long Duration yes/no")
 })
+
+test_that("fx_rm_dates() two-year window matches nth_Month() on the run date", {
+  withr::local_envvar(HMISSERVE_RUN_DATE = as.character(fx_as_of))
+  calc <- fx_rm_dates()$calc
+  months <- nth_Month(1:24)
+
+  expect_equal(calc$two_yrs_prior_start, as.Date(lubridate::int_start(months[24])))
+  expect_equal(calc$two_yrs_prior_end, as.Date(lubridate::int_end(months[1])))
+  expect_equal(
+    calc$two_yrs_prior_range,
+    lubridate::interval(calc$two_yrs_prior_start, calc$two_yrs_prior_end)
+  )
+})

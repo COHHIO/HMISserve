@@ -37,11 +37,14 @@ contract_entry <- function(name, format = "parquet") {
 #' element holds the uploaded `data` and the `bucket`, `folder` and `format`
 #' it was sent with. A file uploaded twice is an error, since the second call
 #' would silently overwrite the first.
-capture_uploads <- function(code) {
+#'
+#' Also pins DATA_ENV and the run date (HMISSERVE_RUN_DATE, see run_date()),
+#' so nothing depends on the developer's environment or on today's date.
+capture_uploads <- function(code, as_of = fx_as_of) {
   uploads <- list()
   # The producers publish to Sys.getenv("DATA_ENV", "RME"); pin it so a
   # developer's own DATA_ENV doesn't change what the tests expect.
-  withr::local_envvar(DATA_ENV = NA)
+  withr::local_envvar(DATA_ENV = NA, HMISSERVE_RUN_DATE = as.character(as_of))
   testthat::local_mocked_bindings(
     upload_hmis_data = function(x, bucket = NULL, folder = NULL, file_name = NULL, format = NULL, ...) {
       if (!is.null(uploads[[file_name]])) {
@@ -54,6 +57,33 @@ capture_uploads <- function(code) {
   )
   force(code)
   uploads
+}
+
+# Month columns (Oct2026, Sep2026, ...) are named for the run date, so the
+# contract's names can't match a pinned test date. They are compared by
+# position instead, and month_names_match() checks the names themselves.
+month_pattern <- "^[A-Z][a-z]{2}[0-9]{4}$"
+
+month_cols <- function(df) grep(month_pattern, names(df), value = TRUE)
+
+mask_months <- function(types) {
+  is_month <- grepl(month_pattern, names(types))
+  names(types)[is_month] <- paste0("<month ", seq_len(sum(is_month)), ">")
+  types
+}
+
+# The real Project and Enrollment tables carry ProjectType as double (the
+# contract says so for every output that has it); the fixtures use integer.
+as_pipeline_types <- function(df) {
+  dplyr::mutate(df, dplyr::across(dplyr::any_of("ProjectType"), as.double))
+}
+
+# Project as the pipeline hands it to a producer: double ProjectType, plus
+# the ProgramCoC column the fixtures don't carry.
+fx_pipeline_project <- function(...) {
+  out <- as_pipeline_types(fx_project(...))
+  if (!"ProgramCoC" %in% names(out)) out$ProgramCoC <- "OH-507"
+  out
 }
 
 # Arrow type strings for a data frame, in column order. Uses the same type
@@ -83,7 +113,10 @@ expect_matches_contract <- function(up, name, format = "parquet") {
 
   if (!is.null(entry$schema)) {
     expected <- unlist(entry$schema)
-    testthat::expect_equal(arrow_types(up$data), expected, label = paste(label, "schema"))
+    testthat::expect_equal(
+      mask_months(arrow_types(up$data)), mask_months(expected),
+      label = paste(label, "schema")
+    )
   }
   if (!isTRUE(entry$may_be_empty)) {
     testthat::expect_gt(nrow(up$data), 0, label = paste(label, "rows"))

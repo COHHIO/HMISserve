@@ -261,6 +261,9 @@ fx_rm_dates <- function(as_of = fx_as_of) {
   first <- lubridate::floor_date(as_of, "year")
   data_goes_back_to <- first - lubridate::years(2)
   check_dq_back_to <- lubridate::make_date(lubridate::year(data_goes_back_to), 10, 1)
+  this_month <- lubridate::floor_date(as_of, "month")
+  two_yrs_prior_end <- this_month - 1
+  two_yrs_prior_start <- lubridate::`%m-%`(this_month, lubridate::period(24, "months"))
 
   list(
     hc = list(
@@ -280,7 +283,10 @@ fx_rm_dates <- function(as_of = fx_as_of) {
       Export_End = as_of
     ),
     calc = list(
-      data_goes_back_to = data_goes_back_to
+      data_goes_back_to = data_goes_back_to,
+      two_yrs_prior_start = two_yrs_prior_start,
+      two_yrs_prior_end = two_yrs_prior_end,
+      two_yrs_prior_range = lubridate::interval(two_yrs_prior_start, two_yrs_prior_end)
     )
   )
 }
