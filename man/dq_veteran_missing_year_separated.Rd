@@ -23,6 +23,7 @@ Check for missing Year Separated on clients who are Veterans
 Other DQ: SSVF Checks:
 \code{\link[=dq_dkr_client_veteran_info]{dq_dkr_client_veteran_info()}},
 \code{\link[=dq_ssvf_missing_percent_ami]{dq_ssvf_missing_percent_ami()}},
+\code{\link[=dq_ssvf_missing_vamc_station]{dq_ssvf_missing_vamc_station()}},
 \code{\link[=dq_veteran_missing_branch]{dq_veteran_missing_branch()}},
 \code{\link[=dq_veteran_missing_discharge_status]{dq_veteran_missing_discharge_status()}},
 \code{\link[=dq_veteran_missing_year_entered]{dq_veteran_missing_year_entered()}}
@@ -35,6 +36,7 @@ Other DQ: EE Checks:
 \code{\link[=dq_future_exit_date]{dq_future_exit_date()}},
 \code{\link[=dq_missing_income]{dq_missing_income()}},
 \code{\link[=dq_ssvf_missing_percent_ami]{dq_ssvf_missing_percent_ami()}},
+\code{\link[=dq_ssvf_missing_vamc_station]{dq_ssvf_missing_vamc_station()}},
 \code{\link[=dq_veteran_missing_branch]{dq_veteran_missing_branch()}},
 \code{\link[=dq_veteran_missing_discharge_status]{dq_veteran_missing_discharge_status()}},
 \code{\link[=dq_veteran_missing_year_entered]{dq_veteran_missing_year_entered()}}

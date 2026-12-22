@@ -291,7 +291,12 @@ dq_flags <- list(
   dq_services_on_hh_members_ssvf = function() {
     dq_with(fx_served(RelationshipToHoH = 2, GrantType = "SSVF"))
   },
-  dq_ssvf_missing_percent_ami = function() dq_ssvf(enrollment = list(PercentAMI = 1L)),
+  dq_ssvf_missing_percent_ami = function() {
+    dq_ssvf(enrollment = list(PercentAMI = NA_integer_))
+  },
+  dq_ssvf_missing_vamc_station = function() {
+    dq_ssvf(enrollment = list(VAMCStation = NA_character_))
+  },
   dq_veteran_missing_branch = function() {
     dq_ssvf(utils::modifyList(dq_vet, list(MilitaryBranch = NA)))
   },

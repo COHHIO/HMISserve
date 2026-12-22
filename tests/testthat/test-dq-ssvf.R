@@ -29,13 +29,11 @@ test_that("dq_services_on_hh_members_ssvf() ignores heads of household and other
   expect_clean(run_served("dq_services_on_hh_members_ssvf", fx_served(RelationshipToHoH = 2)))
 })
 
-test_that("dq_ssvf_missing_percent_ami() flags a missing VAMC station", {
-  expect_equal(flag("dq_ssvf_missing_percent_ami")$Issue, "Missing VAMC Station Number")
+test_that("dq_ssvf_missing_vamc_station() flags a missing VAMC station", {
+  expect_equal(flag("dq_ssvf_missing_vamc_station")$Issue, "Missing VAMC Station Number")
 })
 
 test_that("dq_ssvf_missing_percent_ami() flags a missing Percent AMI", {
-  # TODO: add the issue link.
-  skip("The Percent AMI rows are built but never returned")
   out <- ssvf_run("dq_ssvf_missing_percent_ami", enrollment = list(VAMCStation = "506"))
   expect_equal(out$Issue, "Missing Percent AMI")
 })
