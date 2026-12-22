@@ -3018,18 +3018,28 @@ dq_ssvf_missing_percent_ami <- function(ssvf_served_in_date_range, vars, guidanc
                   Type = "Error",
                   Guidance = guidance$missing_at_entry) |>
     dplyr::select(dplyr::all_of(vars$we_want))
-
-  ssvf_missing_vamc <- ssvf_served_in_date_range |>
-    dplyr::filter(RelationshipToHoH == 1 &
-                    is.na(VAMCStation)) |>
-    dplyr::mutate(Issue = "Missing VAMC Station Number",
-                  Type = "Error",
-                  Guidance = guidance$missing_at_entry) |>
-    dplyr::select(dplyr::all_of(vars$we_want))
-
-  return(ssvf_missing_vamc)
 }
 
+#' @title Check for missing VAMC Station Number
+#'
+#' @inherit dq_veteran_missing_year_entered params return
+#' @family DQ: SSVF Checks
+#' @family DQ: EE Checks
+#' @export
+
+dq_ssvf_missing_vamc_station <- function(ssvf_served_in_date_range, vars, guidance) {
+  ssvf_served_in_date_range |>
+    dplyr::filter(
+      RelationshipToHoH == 1 &
+        is.na(VAMCStation)
+    ) |>
+    dplyr::mutate(
+      Issue = "Missing VAMC Station Number",
+      Type = "Error",
+      Guidance = guidance$missing_at_entry
+    ) |>
+    dplyr::select(dplyr::all_of(vars$we_want))
+}
 
 # AP No Recent Referrals --------------------------------------------------
 

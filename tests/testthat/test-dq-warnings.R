@@ -289,8 +289,6 @@ test_that("dq_without_spdats() flags a HARP or SPDAT created on a child", {
 })
 
 test_that("dq_without_spdats() returns no rows without an enrollment", {
-  # TODO: add the issue link.
-  skip("bind_rows() adds the VA-funded project list, so each VA project becomes a row with only ProjectID")
   out <- run_served("dq_without_spdats", fx_served(), Funder = fx_funder(Funder = 33))
   expect_false(anyNA(out$EnrollmentID))
 })
