@@ -1,0 +1,92 @@
+# Helpers for the output tests
+#
+# capture_uploads() stands in for HMISdata::upload_hmis_data() until #26
+# separates compute from publish. expect_matches_contract() checks one
+# published table against its entry in inst/contracts/outputs.yml.
+#
+# Convention the coverage guard (test-output-coverage.R) relies on: every
+# published file gets one line of the form
+#
+#   expect_matches_contract(up[["file_name.parquet"]], "file_name")
+#
+# with the file name as a string literal, so it can be found by grep.
+
+contract_file <- function() {
+  installed <- system.file("contracts", "outputs.yml", package = "HMISserve")
+  if (nzchar(installed)) return(installed)
+  testthat::test_path("..", "..", "inst", "contracts", "outputs.yml")
+}
+
+load_output_contract <- function() {
+  testthat::skip_if_not_installed("yaml")
+  path <- contract_file()
+  testthat::expect_true(file.exists(path), info = "outputs.yml is missing. Run dev/build_contract.R.")
+  yaml::read_yaml(path)
+}
+
+contract_entry <- function(name, format = "parquet") {
+  entries <- load_output_contract()$files
+  hit <- Filter(function(e) identical(e$name, name) && identical(e$format, format), entries)
+  testthat::expect_length(hit, 1)
+  hit[[1]]
+}
+
+#' Run `code` with HMISdata::upload_hmis_data() replaced by a recorder.
+#'
+#' Returns a named list, one element per call and named by `file_name`. Each
+#' element holds the uploaded `data` and the `bucket`, `folder` and `format`
+#' it was sent with. A file uploaded twice is an error, since the second call
+#' would silently overwrite the first.
+capture_uploads <- function(code) {
+  uploads <- list()
+  # The producers publish to Sys.getenv("DATA_ENV", "RME"); pin it so a
+  # developer's own DATA_ENV doesn't change what the tests expect.
+  withr::local_envvar(DATA_ENV = NA)
+  testthat::local_mocked_bindings(
+    upload_hmis_data = function(x, bucket = NULL, folder = NULL, file_name = NULL, format = NULL, ...) {
+      if (!is.null(uploads[[file_name]])) {
+        stop("upload_hmis_data() called twice for ", file_name, call. = FALSE)
+      }
+      uploads[[file_name]] <<- list(data = x, bucket = bucket, folder = folder, format = format)
+      invisible(NULL)
+    },
+    .package = "HMISdata"
+  )
+  force(code)
+  uploads
+}
+
+# Arrow type strings for a data frame, in column order. Uses the same type
+# mapping arrow applies when the file is written.
+arrow_types <- function(df) {
+  schema <- arrow::arrow_table(df)$schema
+  vapply(schema$fields, function(f) f$type$ToString(), character(1)) |>
+    rlang::set_names(names(df))
+}
+
+#' Check one upload against its contract entry.
+#'
+#' `up` is an element of capture_uploads(): the data plus where it went.
+#' Checks the destination, the column names and order, the arrow types, and
+#' that the table is non-empty unless the contract allows it.
+expect_matches_contract <- function(up, name, format = "parquet") {
+  entry <- contract_entry(name, format)
+  meta <- load_output_contract()$meta
+  label <- paste0(name, ".", format)
+
+  testthat::expect_false(is.null(up), label = paste(label, "was uploaded"))
+  if (is.null(up)) return(invisible())
+
+  testthat::expect_equal(up$bucket, meta$bucket, label = paste(label, "bucket"))
+  testthat::expect_equal(up$folder, meta$folder, label = paste(label, "folder"))
+  testthat::expect_equal(up$format, format, label = paste(label, "format"))
+
+  if (!is.null(entry$schema)) {
+    expected <- unlist(entry$schema)
+    testthat::expect_equal(arrow_types(up$data), expected, label = paste(label, "schema"))
+  }
+  if (!isTRUE(entry$may_be_empty)) {
+    testthat::expect_gt(nrow(up$data), 0, label = paste(label, "rows"))
+  }
+  invisible(up$data)
+}
