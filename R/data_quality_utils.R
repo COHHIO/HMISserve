@@ -1726,10 +1726,6 @@ dq_future_move_in_date <- function(rm_dates, vars, guidance) {
     ProjectID = readr::col_character()
   ))
   
-  cli::cli_alert_info("Raw columns: {paste(names(raw), collapse = ', ')}")
-  cli::cli_alert_info("Raw nrow: {nrow(raw)}")
-  cli::cli_alert_info("MoveInDate class: {class(raw$MoveInDate)}")
-  
   raw |>
     dplyr::filter(MoveInDate > lubridate::today()) |>
     dplyr::mutate(
