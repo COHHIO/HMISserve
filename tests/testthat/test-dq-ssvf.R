@@ -77,15 +77,13 @@ test_that("dq_veteran_missing_year_entered() ignores a valid year and non-Vetera
                         client = vet_with(VeteranStatus = 0, YearEnteredService = NA)))
 })
 
-test_that("dq_veteran_missing_year_separated() flags an unanswered or 99 war", {
-  expect_equal(flag("dq_veteran_missing_year_separated")$Issue, "Missing War(s)")
-  unknown <- ssvf_run("dq_veteran_missing_year_separated", client = vet_with(IraqOIF = 99))
+test_that("dq_veteran_missing_wars() flags an unanswered or 99 war", {
+  expect_equal(flag("dq_veteran_missing_wars")$Issue, "Missing War(s)")
+  unknown <- ssvf_run("dq_veteran_missing_wars", client = vet_with(IraqOIF = 99))
   expect_equal(unknown$Issue, "Missing War(s)")
 })
 
 test_that("dq_veteran_missing_year_separated() flags a missing or future year separated", {
-  # TODO: add the issue link.
-  skip("The Year Separated rows are built but never returned")
   missing <- ssvf_run("dq_veteran_missing_year_separated", client = vet_with(YearSeparated = NA))
   expect_equal(missing$Issue, "Missing Year Separated")
   future <- ssvf_run("dq_veteran_missing_year_separated", client = vet_with(YearSeparated = 2999))

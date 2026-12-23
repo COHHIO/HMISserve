@@ -2907,8 +2907,18 @@ dq_veteran_missing_year_separated <- function(ssvf_served_in_date_range, vars, g
     ) |>
     dplyr::filter(!is.na(Issue)) |>
     dplyr::select(dplyr::all_of(vars$we_want))
+}
 
-  veteran_missing_wars <- ssvf_served_in_date_range |>
+#' @title Check for missing Wars on clients who are Veterans
+#'
+#' @inherit dq_veteran_missing_year_entered params return
+#' @family DQ: SSVF Checks
+#' @family DQ: EE Checks
+#' @export
+
+dq_veteran_missing_wars <- function(ssvf_served_in_date_range, vars, guidance) {
+
+ssvf_served_in_date_range |>
     dplyr::filter(
       VeteranStatus == 1 &
         (
@@ -2929,9 +2939,7 @@ dq_veteran_missing_year_separated <- function(ssvf_served_in_date_range, vars, g
     dplyr::filter(!is.na(Issue)) |>
     dplyr::select(dplyr::all_of(vars$we_want))
 
-  return(veteran_missing_wars)
 }
-
 
 #' @title Check for missing Branch on clients who are Veterans
 #'

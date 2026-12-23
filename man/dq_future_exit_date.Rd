@@ -100,6 +100,7 @@ Other DQ: EE Checks:
 \code{\link[=dq_ssvf_missing_vamc_station]{dq_ssvf_missing_vamc_station()}},
 \code{\link[=dq_veteran_missing_branch]{dq_veteran_missing_branch()}},
 \code{\link[=dq_veteran_missing_discharge_status]{dq_veteran_missing_discharge_status()}},
+\code{\link[=dq_veteran_missing_wars]{dq_veteran_missing_wars()}},
 \code{\link[=dq_veteran_missing_year_entered]{dq_veteran_missing_year_entered()}},
 \code{\link[=dq_veteran_missing_year_separated]{dq_veteran_missing_year_separated()}}
 }

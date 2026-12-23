@@ -306,8 +306,11 @@ dq_flags <- list(
   dq_veteran_missing_year_entered = function() {
     dq_ssvf(utils::modifyList(dq_vet, list(YearEnteredService = NA)))
   },
-  dq_veteran_missing_year_separated = function() {
+  dq_veteran_missing_wars = function() {
     dq_ssvf(utils::modifyList(dq_vet, list(WorldWarII = NA)))
+  },
+  dq_veteran_missing_year_separated = function() {
+    dq_ssvf(utils::modifyList(dq_vet, list(YearSeparated = NA)))
   },
 
   # (d) Future-date checks
