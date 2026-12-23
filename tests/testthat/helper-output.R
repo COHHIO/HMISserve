@@ -72,10 +72,23 @@ mask_months <- function(types) {
   types
 }
 
-# The real Project and Enrollment tables carry ProjectType as double (the
-# contract says so for every output that has it); the fixtures use integer.
+# The real Project and Enrollment tables carry ProjectType and AgeAtEntry as
+# double (the contract says so for every output that has them); the fixtures
+# use integer.
 as_pipeline_types <- function(df) {
-  dplyr::mutate(df, dplyr::across(dplyr::any_of("ProjectType"), as.double))
+  dplyr::mutate(df, dplyr::across(dplyr::any_of(c("ProjectType", "AgeAtEntry")), as.double))
+}
+
+#' Pin lubridate::today() to the fixture date for the calling test.
+#'
+#' Some producers (vets, vet_active) measure 14- and 90-day windows from
+#' today() instead of run_date(). Call this at the top of a runner function.
+local_fixture_today <- function(as_of = fx_as_of, env = parent.frame()) {
+  testthat::local_mocked_bindings(
+    today = function(tzone = "") as.Date(as_of),
+    .package = "lubridate",
+    .env = env
+  )
 }
 
 # Project as the pipeline hands it to a producer: double ProjectType, plus
@@ -98,8 +111,10 @@ arrow_types <- function(df) {
 #'
 #' `up` is an element of capture_uploads(): the data plus where it went.
 #' Checks the destination, the column names and order, the arrow types, and
-#' that the table is non-empty unless the contract allows it.
-expect_matches_contract <- function(up, name, format = "parquet") {
+#' that the table is non-empty unless the contract allows it. Set
+#' `ignore_order` only where the column order depends on the data (a
+#' pivot_wider() whose new columns follow the order values first appear in).
+expect_matches_contract <- function(up, name, format = "parquet", ignore_order = FALSE) {
   entry <- contract_entry(name, format)
   meta <- load_output_contract()$meta
   label <- paste0(name, ".", format)
@@ -112,11 +127,13 @@ expect_matches_contract <- function(up, name, format = "parquet") {
   testthat::expect_equal(up$format, format, label = paste(label, "format"))
 
   if (!is.null(entry$schema)) {
-    expected <- unlist(entry$schema)
-    testthat::expect_equal(
-      mask_months(arrow_types(up$data)), mask_months(expected),
-      label = paste(label, "schema")
-    )
+    expected <- mask_months(unlist(entry$schema))
+    actual <- mask_months(arrow_types(up$data))
+    if (ignore_order) {
+      expected <- expected[sort(names(expected))]
+      actual <- actual[sort(names(actual))]
+    }
+    testthat::expect_equal(actual, expected, label = paste(label, "schema"))
   }
   if (!isTRUE(entry$may_be_empty)) {
     testthat::expect_gt(nrow(up$data), 0, label = paste(label, "rows"))
